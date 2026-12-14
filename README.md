@@ -1,0 +1,78 @@
+# Network Traffic Anomaly Detection
+
+A machine learning project for detecting anomalous network packets using tabular packet-level features, built with a modular `scikit-learn` pipeline and a multi-model comparison workflow.
+
+## Overview
+
+- **Goal:** Classify network packets as **normal (`0`)** or **anomalous (`1`)** and compare multiple ML algorithms (linear, tree-based, kernel, distance-based, and unsupervised anomaly detection).
+- **Primary Dataset:** `dataset/embedded_system_network_security_dataset.csv` (`1,000` rows × `18` columns, `90%` normal / `10%` anomaly).
+
+
+## Project Structure
+
+```text
+Network Traffic Anomaly Detection/
+├── dataset/
+│   ├── embedded_system_network_security_dataset.csv
+│   └── network_traffic.csv
+├── notebooks/
+│   ├── eda.ipynb                     # Exploratory data analysis & visualizations
+│   └── experiments.ipynb             # Prototyping & visual model comparisons
+├── src/
+│   ├── __init__.py
+│   ├── config.py                     # Paths, random seed, feature lists, target name
+│   ├── data_loader.py                # Load CSV, sanity checks, stratified train/test split
+│   ├── preprocessing.py              # ColumnTransformer + Pipeline builder
+│   ├── train_compare.py              # Cross-validate multiple models & save comparison
+│   ├── tune.py                       # Hyperparameter & threshold tuning for top models
+│   ├── evaluate.py                   # Confusion matrices, ROC/PR curves, feature importance
+│   └── predict.py                    # Load saved pipeline & score new packet data
+├── models/
+│   └── best_anomaly_pipeline.joblib  # Saved end-to-end preprocessing + model pipeline
+├── reports/
+│   ├── model_comparison.csv          # Metrics table across all tested algorithms
+│   └── figures/                      # Saved plots (class balance, ROC/PR curves, confusion matrices)
+├── .gitignore
+├── plan.md                           # Detailed project & learning plan
+├── README.md
+└── requirements.txt
+```
+
+## Getting Started
+
+### 1. Create and activate a virtual environment
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Explore the notebooks
+
+Launch Jupyter and open `notebooks/eda.ipynb`:
+
+```bash
+jupyter notebook
+```
+
+## Planned Models & Evaluation
+
+We will compare multiple algorithm families using **Stratified 5-Fold Cross-Validation** on an 80/20 stratified train/test split:
+
+- **Supervised:** Logistic Regression, Decision Tree, Random Forest, XGBoost / Gradient Boosting, SVM (RBF), K-Nearest Neighbors
+- **Unsupervised (comparison):** Isolation Forest
+
+Because the dataset is imbalanced (90% normal vs. 10% anomaly), models are evaluated primarily on **Precision, Recall, F1-score (for class `1`), PR-AUC, ROC-AUC, and Confusion Matrices** rather than raw accuracy.
