@@ -1,0 +1,8 @@
+numpy
+pandas
+sckit-learn
+xgboost
+matplotlib
+seaborn
+jupyter
+imbalanced-learn
