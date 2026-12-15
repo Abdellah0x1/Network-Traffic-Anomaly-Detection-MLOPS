@@ -1,6 +1,6 @@
 numpy
 pandas
-sckit-learn
+sickit-learn
 xgboost
 matplotlib
 seaborn
