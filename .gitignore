@@ -1,0 +1,45 @@
+# Local planning and review notes
+/plan.md
+/PORTFOLIO_PLAN.md
+/reports/EDA_REVIEW.md
+
+# Raw data, generated tables and model artifacts
+/dataset/
+/data/
+/reports/audit/
+/reports/predictions/
+/models/
+/artifacts/
+/mlruns/
+/mlartifacts/
+/mlflow.db*
+*.joblib
+*.pkl
+*.parquet
+*.pcap
+*.pcapng
+
+# Python environments, builds and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local settings, credentials and logs
+.env
+.env.*
+!.env.example
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
